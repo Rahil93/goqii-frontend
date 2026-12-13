@@ -52,28 +52,26 @@ const cspPlugin = (env) => ({
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  // '' prefix: also load non-VITE_ vars (API_PROXY_TARGET), which are used here only
+  // and never exposed to client code.
+  const env = loadEnv(mode, process.cwd(), '')
+  const apiProxy = {
+    '/api': {
+      target: env.API_PROXY_TARGET || 'http://goqii.test',
+      changeOrigin: true,
+    },
+  }
 
   return {
     plugins: [react(), cspPlugin(env)],
     server: {
       headers: SECURITY_HEADERS,
       // The CakePHP API (served by Laragon) sends no CORS headers, so proxy it in dev.
-      proxy: {
-        '/api': {
-          target: 'http://goqii.test',
-          changeOrigin: true,
-        },
-      },
+      proxy: apiProxy,
     },
     preview: {
       headers: SECURITY_HEADERS,
-      proxy: {
-        '/api': {
-          target: 'http://goqii.test',
-          changeOrigin: true,
-        },
-      },
+      proxy: apiProxy,
     },
   }
 })

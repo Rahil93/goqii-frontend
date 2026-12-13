@@ -1,0 +1,27 @@
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: #f5f7fa;
+}
+
+.auth-layout__card {
+  width: 100%;
+  max-width: 480px;
+}
+
+.auth-layout__header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.auth-layout__title.ant-typography {
+  margin-bottom: 4px;
+}
+
+.auth-layout__footer {
+  margin-top: 8px;
+  text-align: center;
+}

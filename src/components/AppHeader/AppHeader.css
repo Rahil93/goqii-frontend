@@ -1,0 +1,18 @@
+.app-header.ant-layout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.app-header__brand.ant-typography {
+  font-size: 18px;
+}
+
+@media (max-width: 576px) {
+  .app-header__name {
+    display: none;
+  }
+}
